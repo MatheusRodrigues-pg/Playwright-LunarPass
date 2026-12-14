@@ -1,0 +1,1 @@
+Estrutra src apenas ilustrativa
