@@ -1,9 +1,10 @@
 import { Pool } from "pg";
 import { Kysely, PostgresDialect, CamelCasePlugin } from "kysely";
 
-import { Mission, Reservation, Ticket } from "./types";
+import { LunarBase, Mission, Reservation, Ticket } from "./types";
 
 interface Database {
+  lunar_bases: LunarBase,
   missions: Mission,
   reservations: Reservation,
   tickets: Ticket
@@ -21,6 +22,42 @@ export const db = new Kysely<Database>({
   dialect,
   plugins: [new CamelCasePlugin()]
 });
+
+// ---- lunar_bases ----
+
+export async function cleanLunarBase(id: string) {
+  const missions = await db
+    .selectFrom('missions')
+    .select('id')
+    .where('baseId', '=', id)
+    .execute()
+
+  for (const mission of missions) {
+    await deleteTicket(mission.id)
+    await deleteReservation(mission.id)
+    await deleteMission(mission.id)
+  }
+
+  await deleteLunarBase(id)
+}
+
+export async function cleanAndInsertLunarBase(lunarBase: LunarBase) {
+  await cleanLunarBase(lunarBase.id)
+  await insertLunarBase(lunarBase)
+}
+
+export async function insertLunarBase(lunarBase: LunarBase) {
+  await db.insertInto("lunar_bases")
+  .values(lunarBase)
+  .execute()
+}
+
+export async function deleteLunarBase(id: string) {
+  await db
+  .deleteFrom('lunar_bases')
+  .where('id', '=', id)
+  .execute()
+}
 
 // ---- missions ----
 
@@ -48,6 +85,12 @@ export async function deleteMission(id: string) {
 
 // ---- reservations ----
 
+export async function insertReservation(reservation: Reservation) {
+  await db.insertInto("reservations")
+  .values(reservation)
+  .execute()
+}
+
 export async function deleteReservation(missionId: string) {
   await db
   .deleteFrom('reservations')
@@ -56,6 +99,12 @@ export async function deleteReservation(missionId: string) {
 }
 
 // ---- tickets ----
+
+export async function insertTickets(tickets: Ticket[]) {
+  await db.insertInto("tickets")
+  .values(tickets)
+  .execute()
+}
 
 export async function deleteTicket(missionId: string) {
   await db

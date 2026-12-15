@@ -7,6 +7,7 @@ import { Navbar } from './pages/mission-control/navbar'
 
 import { HomePage } from './pages/storefront/home.page'
 import { MissionsPage } from './pages/storefront/missions.page'
+import { SeatsPage } from './pages/storefront/seats.page'
 
 import { Toast } from './pages/shared/toast'
 
@@ -20,6 +21,7 @@ const createApp = (page: Page) => ({
   store: {
     homePage: new HomePage(page),
     missionsPage: new MissionsPage(page),
+    seatsPage: new SeatsPage(page),
   },
   toast: new Toast(page),
 })

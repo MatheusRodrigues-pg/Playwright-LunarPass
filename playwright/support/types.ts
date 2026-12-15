@@ -1,3 +1,14 @@
+export interface LunarBase {
+    id: string,
+    name: string,
+    shortName: string,
+    tagline: string,
+    description: string,
+    imageUrl: string | null,
+    sortOrder: number,
+    isActive: boolean
+}
+
 export interface Mission {
     id: string,
     rocket: string,
@@ -8,9 +19,19 @@ export interface Mission {
 }
 
 export interface Reservation {
-    missionId: string
+    id: string,
+    missionId: string,
+    reservationCode: string,
+    contactEmail: string,
+    totalPrice: number,
+    status: 'confirmed' | 'cancelled'
 }
 
 export interface Ticket {
-    missionId: string
+    id: string,
+    reservationId: string,
+    missionId: string,
+    seat: 'A1' | 'A2' | 'B1' | 'B2',
+    fullName: string,
+    document: string
 }
