@@ -10,6 +10,8 @@ import { MissionsPage } from './pages/storefront/missions.page'
 import { SeatsPage } from './pages/storefront/seats.page'
 import { BookingPage } from './pages/storefront/booking.page'
 
+import { PaymentService } from './services/payment.service'
+
 import { Toast } from './pages/shared/toast'
 
 const createApp = (page: Page) => ({
@@ -24,6 +26,9 @@ const createApp = (page: Page) => ({
     missionsPage: new MissionsPage(page),
     seatsPage: new SeatsPage(page),
     bookingPage: new BookingPage(page),
+  },
+  services: {
+    payment: new PaymentService(page),
   },
   toast: new Toast(page),
 })

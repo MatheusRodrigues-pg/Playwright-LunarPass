@@ -5,6 +5,7 @@ export class SeatsPage {
   readonly continueButton: Locator
   readonly selectionStatus: Locator
   readonly summaryTotalPrice: Locator
+  readonly summary: Locator
   readonly passengersHeading: Locator
   readonly occupiedSeatAlert: Locator
 
@@ -15,6 +16,7 @@ export class SeatsPage {
       .getByRole('paragraph')
       .filter({ hasText: /^(Nenhum assento selecionado\.|\d+ de 4 assentos selecionados:)/ })
     this.summaryTotalPrice = page.getByTestId('summary-total-price')
+    this.summary = page.getByRole('complementary')
     this.passengersHeading = page.getByRole('heading', { name: 'Cadastre os passageiros' })
     this.occupiedSeatAlert = page.getByRole('alert')
   }

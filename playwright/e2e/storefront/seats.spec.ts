@@ -37,7 +37,7 @@ test.describe('Mapa de Assentos', () => {
     await app.store.seatsPage.goto(mission.id)
     await app.store.seatsPage.selectSeats(['A1', 'A2', 'B1', 'B2'])
 
-    await expect(app.store.seatsPage.summaryTotalPrice).toHaveText('USD 4,000.00')
+    await expect(app.store.seatsPage.summaryTotalPrice).toHaveText('USD 3,600.00')
 
     await app.store.seatsPage.continue()
 

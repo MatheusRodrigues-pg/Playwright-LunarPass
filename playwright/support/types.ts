@@ -35,3 +35,12 @@ export interface Ticket {
     fullName: string,
     document: string
 }
+
+export type StripePaymentStatus = 'approved' | 'declined' | 'incorrect_card_data'
+
+export interface StripePaymentResponse {
+    status: StripePaymentStatus,
+    message: string,
+    brand: 'Visa' | 'Mastercard',
+    paymentId?: string
+}

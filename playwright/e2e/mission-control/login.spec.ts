@@ -33,3 +33,9 @@ test('Nao deve autenticar sem senha', async ({ app }) => {
 
   await app.mission.loginPage.validationAlert('Informe a senha')
 })
+
+test('não deve autenticar quando não informo email e nem senha', async ({ app }) => {
+  await app.mission.loginPage.login('', '')
+
+  await app.mission.loginPage.validationAlert('Informe um e-mail válido')
+})
