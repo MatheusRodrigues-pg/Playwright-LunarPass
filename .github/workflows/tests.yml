@@ -32,8 +32,8 @@ jobs:
       # --list não conecta no banco; o valor fictício só satisfaz a checagem do db.ts.
       DATABASE_URL: postgresql://list-only@localhost:5432/none
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: yarn
@@ -68,15 +68,15 @@ jobs:
       BASE_URL: ${{ vars.BASE_URL }}
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: yarn
       - run: yarn install --frozen-lockfile
       - name: Cache dos browsers do Playwright
         id: pw-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: pw-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
@@ -90,7 +90,7 @@ jobs:
         run: npx playwright test
       - name: Publicar relatório, JUnit, traces e screenshots (sempre, mesmo com falha)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-regression-${{ github.run_number }}
           path: |
