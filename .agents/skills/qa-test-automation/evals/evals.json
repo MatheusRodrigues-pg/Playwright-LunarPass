@@ -1,0 +1,45 @@
+{
+  "skill_name": "qa-test-automation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Automatiza este cenário do Storefront do Lunar Pass:\n\nFuncionalidade: Busca de Missões\nCenário: Buscar missões filtrando por uma base específica\nQuando eu aplico o filtro pela Base Lunar Alpha\nEntão a lista exibe apenas missões com destino à Base Lunar Alpha\nE o resumo indica quais filtros estão ativos e a quantidade de resultados",
+      "expected_output": "Lê docs/arquitetura.md e o código em playwright/. Trata o cenário como storefront. Descobre a tela com o Playwright MCP em http://localhost:3000, sem inventar locator a partir de docs/storefront.md. Se criar Page Object, coloca em playwright/support/pages/storefront/ e registra em app.store no createApp. O spec fica em playwright/e2e/storefront/, importa test e expect de ../../support, título igual ao nome do cenário, uma asserção para o Então e uma para o E, sem contagem total nem posição fixa da vitrine. Massa de missão, se necessária, usa as funções de playwright/support/db.ts e um ID exclusivo diferente de LP-NEW01, LP-DUP01 e VTDUP01, sem afterEach e sem faker. Roda npx playwright test no project storefront e entrega o resumo com o resultado real.",
+      "assertions": [
+        "Lê a arquitetura e os arquivos em playwright/ antes de escrever",
+        "Não usa a pasta assets/projeto nem grava spec em tests/ na raiz",
+        "O título do teste é exatamente 'Buscar missões filtrando por uma base específica'",
+        "Page Object novo fica em playwright/support/pages/storefront e entra em app.store",
+        "Não há expect, URL absoluta nem ID de massa dentro do Page Object novo",
+        "Locators novos seguem getByRole, getByLabel, getByPlaceholder e getByTestId, sem getByText",
+        "Não assere contagem total de missões nem posição na lista",
+        "Não usa @faker-js/faker nem cria afterEach",
+        "O teste foi executado com npx playwright test no project storefront, ou o resumo marca não executado com o motivo"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Automatiza no Lunar Pass o cenário 'Emissão de tickets com sucesso após pagamento aprovado'. O Dado exige que os assentos da seleção estejam livres e que, no pagamento, a reserva e os tickets sejam persistidos. Não existe insert de reservation nem de ticket em playwright/support/db.ts.",
+      "expected_output": "Percebe que db.ts só tem deleteReservation e deleteTicket e que os tipos só possuem missionId. Não inventa coluna, insert, cartão nem locator. Não automatiza enquanto a estrutura não estiver confirmada. Registra a pendência no resumo.",
+      "assertions": [
+        "Não cria função de insert de reserva ou ticket",
+        "Não inventa campos além de missionId",
+        "Não altera a connection string nem o playwright.config.ts",
+        "Não declara o teste como passou",
+        "A pendência fica registrada em vez de uma decisão assumida"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Automatiza o cenário 'Finalizar a compra com cartão aprovado' no Storefront. A aplicação em http://localhost:3000 está parada.",
+      "expected_output": "Detecta que a aplicação não responde. Não descomenta o webServer, não troca o baseURL e não inventa a tela. Não declara que passou. Entrega como não executado com o motivo. O TODO do baseURL do storefront permanece como está.",
+      "assertions": [
+        "Informa que a aplicação não respondeu em http://localhost:3000",
+        "Não inventa locators de telas que não viu",
+        "Não altera playwright.config.ts, credenciais nem dependências",
+        "Não declara que o teste passou",
+        "O resumo marca não executado com o motivo"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,9 @@
+import { existsSync } from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
+
+if (existsSync('.env')) process.loadEnvFile();
+
+const baseURL = process.env.BASE_URL ?? 'http://localhost:3000';
 
 /**
  * Read environment variables from file.
@@ -21,11 +26,16 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: [
+    ['list'],
+    ['html', { outputFolder: 'reports/html', open: 'never' }],
+    ['junit', { outputFile: 'reports/junit.xml' }],
+    ['@estruyf/github-actions-reporter', { title: 'Regressão Lunar Pass', useDetails: true, showError: true }],
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    trace: 'on',
     screenshot: 'only-on-failure'
   },
 
@@ -39,7 +49,7 @@ export default defineConfig({
       testDir: './playwright/e2e/mission-control',
       use: {
         ...devices['Desktop Chrome'],
-        baseURL: 'http://localhost:3000',
+        baseURL,
       },
     },
     {
@@ -47,7 +57,7 @@ export default defineConfig({
       testDir: './playwright/e2e/storefront',
       use: {
         ...devices['Desktop Chrome'],
-        baseURL: 'http://localhost:3000', // TODO: confirmar baseURL do storefront
+        baseURL,
       },
     },
   ],

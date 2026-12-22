@@ -10,10 +10,12 @@ interface Database {
   tickets: Ticket
 }
 
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) throw new Error('Defina DATABASE_URL (veja .env.example).');
+
 const dialect = new PostgresDialect({
   pool: new Pool({
-    connectionString:
-      "postgresql://postgres:ke850u4oHvOlbvCu@db.ngecrgbobpytfelutyfu.supabase.co:5432/postgres",
+    connectionString,
     ssl: { rejectUnauthorized: false },
   }),
 });

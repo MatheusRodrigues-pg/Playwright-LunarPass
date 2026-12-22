@@ -4,6 +4,7 @@
   "main": "index.js",
   "license": "MIT",
   "devDependencies": {
+    "@estruyf/github-actions-reporter": "1.14.1",
     "@faker-js/faker": "^10.6.0",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",

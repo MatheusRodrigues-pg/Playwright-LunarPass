@@ -28,3 +28,4 @@ export class RegisterPage {
     await this.page.getByRole("button", { name: "Salvar missão" }).click()
   }
 }
+
